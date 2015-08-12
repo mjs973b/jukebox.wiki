@@ -14,3 +14,5 @@
 
 Note: the 'make install' command must be run at least once. It copies UI 
 files and icons to the directories where KDE4 wants them.
+---
+[Home](Home)
