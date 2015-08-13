@@ -9,7 +9,7 @@
     kde4-config --prefix
     cmake -DCMAKE_INSTALL_PREFIX=/usr ../jukebox.git
     make
-    # this command will overwrite your original /usr/bin/juk
+    # this command will create /usr/bin/jukebox
     sudo make install
 
 Note: the 'make install' command must be run at least once. It copies UI files
