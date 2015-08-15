@@ -39,6 +39,10 @@ it kept being enabled after I deleted the app config.
 - change the executable name to 'jukebox' so it can be installed at same
 time as original juk.
 
+##2015-aug-15
+- add some package dependency info to the "Build" page on wiki.
+- create a "Developers" page on wiki, describe the app class structure.
+
 ---
 [Home](Home)
 
