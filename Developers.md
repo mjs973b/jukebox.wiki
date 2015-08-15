@@ -30,4 +30,4 @@ The (sometimes not visible) panel which shows the lyrics for the current
 track is implemented by LyricsWidget class.
 
 ---
-<Home>
+[Home](Home)
