@@ -46,18 +46,19 @@ structure.
 
 ##2015-aug-16
 The commands on the Juk main menus are annoyingly general. The developers
-seem to assume I (somehow) know exactly what they do. For example, `File|Remove`
+seem to assume I'll know exactly what they do. For example, `File|Remove`
 is particularly scary, and the GUI gives no help in figuring out what will 
 happen if I click on it:
 
 - _What_ is it going to remove? A playlist? A track? A tag?
 - Will it delete my disk file(s) too?
-- There's no '...', which implies it won't confirm the action.
+- There's no '...', which implies I won't have a chance to cancel.
 
 Months after I started using Juk, I discovered there was an actual manual
-available at `Help|Juk Handbook`. That manual is a little out of date,
-but is still good for understanding the app's capabilities. However, even the
-manual does not completely answer the questions I ask above. All it has 
+available at `Help|Juk Handbook`. That manual has not been kept up-to-date,
+but is still good for understanding the app's capabilities. However, 
+(1) nobody reads manuals, and (2) it does not completely answer the 
+questions I ask above. All it has 
 to say about this menu item is:
 
     Remove the selected playlist.
@@ -66,7 +67,7 @@ That's a partial answer, but I still don't know if the command will delete
 my on-disk playlist, or the .mp3 files it points to. The only way to know 
 is to try it. That's not very nice.
 
-This particular item should be "Remove Playlist...", and it would also help
+This particular item text should be "Remove Playlist...", and it would also help
 if we implemented QAction::setStatusTip() for at least the destructive 
 commands. The hint could say something like "Delete playlist from app, ask
 about disk file".
