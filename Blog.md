@@ -72,8 +72,27 @@ if we implemented QAction::setStatusTip() for at least the destructive
 commands. The hint could say something like "Delete playlist from app, ask
 about disk file".
 
-The comments in this entry refer to the Juk source code tagged on 2015-02-21.
+This entry is about Juk source code tagged on 2015-02-21.
+
+##2015-aug-19
+I've been looking at another data loss issue in Juk. It loses any unsaved Playlist 
+changes when the user quits the app. Juk seems to assume the user will remember to 
+click `File|Save`. Lame.
+
+I see no code to remember that a Playlist has been modified, so at this point Juk 
+isn't able to even show a dialog box as a reminder. If a dialog box is implemented, we 
+need to handle the case that 1) the original .m3u is read-only, and 2) we 
+shouldn't try to show a dialog box if the KDE session is ending (e.g. user is 
+logging out.) For (2), I'm inclined to just silently write to the original .m3u 
+file.
+
+Oddly, Juk _does_ save the modified playlist to its internal cache. But on the next
+app start, Juk gives precedence to the (old) .m3u file, and discards the cached data.
+An alternate solution would be to keep the cached content, if the cache file timestamp 
+is more recent than the .m3u file timestamp.
+
+This entry is about Juk source code tagged on 2015-02-21.
 
 ---
-[Home](Home)
+[Home](http://github.com/mjs973b/jukebox/wiki/Home)
 
