@@ -93,6 +93,17 @@ is more recent than the .m3u file timestamp.
 
 This entry is about Juk source code tagged on 2015-02-21.
 
+##2015-aug-20
+I'm still thinking about how to handle a modified playlist when the app quits. I like
+the traditional approach of a dirty flag + dialog prompt to save. The code is pretty
+clean, and the dirty flag could even be useful later for avoiding un-necessary writes 
+to the cache files. But we still might experience data loss if the user abruptly logs 
+out.
+
+##2015-aug-21
+Commited my biggest patch yet today. On exit, prompts user to save if a
+Playlist object has changed.
+
 ---
 [Home](http://github.com/mjs973b/jukebox/wiki/Home)
 
