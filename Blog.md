@@ -125,7 +125,7 @@ This entry is about Juk source code tagged on 2015-02-21.
 How should my new UI methods map to the playlist types?
 
 Rename|Modify|Delete|Reload|Class Name
--------------------------------------
+------|------|------|------|---------
   y   |  y   |  y   |  ?   |Playlist
   n   |  n   |  n   |  y   |CollectionList
   n   |  n   |  n   |  n   |DynamicPlaylist
