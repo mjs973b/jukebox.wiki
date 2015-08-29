@@ -104,6 +104,36 @@ out.
 Commited my biggest patch yet today. On exit, prompts user to save if a
 Playlist object has changed.
 
+##2015-aug-27
+All Playlist objects have a readOnly() method. This is "policy" i.e. a rule for a
+particular type of playlist. The meaning of "readOnly" is not documented, but
+from the code it seems intended to mean:
+- can not Cut or remove tracks from the playlist
+- can not Paste or Drag/Drop a track onto the playlist
+- can not delete the playlist from the app
+- can not save the playlist to a .m3u file
+- can not change the playlist name (the icon label)
+
+Wow, that's very restrictive. This method returns true only for a single playlist
+(History). I'm thinking that if readOnly() is split up a little, e.g.
+canRename(), canModifyContent(), canDelete(), it'd help the menu-item enable
+code.
+
+This entry is about Juk source code tagged on 2015-02-21.
+
+#2015-aug-28
+How should my new UI methods map to the playlist types?
+
+Rename|Modify|Delete|Reload|Class Name
+-------------------------------------
+  y   |  y   |  y   |  ?   |Playlist
+  n   |  n   |  n   |  y   |CollectionList
+  n   |  n   |  n   |  n   |DynamicPlaylist
+  n   |  n   |  n   |  n   |HistoryPlaylist
+  y   |  n   |  y   |  y   |FolderPlaylist
+  y   |  n   |  y   |  y   |SearchPlaylist
+  n   |  y   |  n   |  n   |UpcomingPlaylist
+
 ---
 [Home](http://github.com/mjs973b/jukebox/wiki/Home)
 
