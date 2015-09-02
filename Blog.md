@@ -121,18 +121,42 @@ code.
 
 This entry is about Juk source code tagged on 2015-02-21.
 
-#2015-aug-28
-How should my new UI methods map to the playlist types?
+##2015-aug-28
+How should my new UI methods map to the playlist types? These are intended to be
+_policies_ for a specific class, not a current state.
 
 Rename|Modify|Delete|Reload|Class Name
 ------|------|------|------|---------
-  y   |  y   |  y   |  ?   |Playlist
+  y   |  y   |  y   |  y   |Playlist
   n   |  n   |  n   |  y   |CollectionList
   n   |  n   |  n   |  n   |DynamicPlaylist
   n   |  n   |  n   |  n   |HistoryPlaylist
   y   |  n   |  y   |  y   |FolderPlaylist
   y   |  n   |  y   |  y   |SearchPlaylist
   n   |  y   |  n   |  n   |UpcomingPlaylist
+
+##2015-09-01
+
+I don't think the current behavior of `File|SaveAs` makes sense. Its purpose is
+to write a .m3u file to disk with a user-specified name, which seems like a
+good feature..  However, the code also replaces the filename in the Playlist
+object, which is not so good. I've noticed these things about SaveAs:
+
+- when SaveAs is used on a playlist with a pre-existing m3u file, and the new m3u file
+is written to any Managed Folder, two playlists will show up the next time the Juk 
+app is restarted
+- some Playlist class types remember the filename across app restart, and some do not
+(e.g. SearchPlaylist remembers until app exit, then forgets)
+- Save/SaveAs is allowed for any playlist type except History. Why the exception?
+- the Playlist object's filename is replaced whether or not the file write succeeded
+
+The solution I like is to change "SaveAs" to "Export", and not overwrite the playlist
+filename.  Note that `File|Save` still has to properly handle a couple special cases:
+
+- current filename is empty
+- current filename in the Playlist object is unusable (i.e. the file write failed.)
+
+This entry is about Juk source code tagged on 2015-02-21.
 
 ---
 [Home](http://github.com/mjs973b/jukebox/wiki/Home)
