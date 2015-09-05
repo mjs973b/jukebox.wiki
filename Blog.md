@@ -1,6 +1,6 @@
 Brief thoughts and comments about my fork of Juk music player.
 
-##2015-jun-28
+##2015-06-28
 Working with the git version of Juk as of 2015-apr-12, I notice some things
 that need fixing:
 
@@ -24,7 +24,7 @@ the initial database? It takes more than a minute on my system, making it
 appear that the application has locked up. Ever hear of a modal dialog to
 tell the user what's going on?
 
-##2015-aug-08
+##2015-08-08
 I've been working on various bug fixes, and have begun to push them to this
 project's public [git repository](https://github.com/mjs973b/jukebox).
 
@@ -33,18 +33,18 @@ project's public [git repository](https://github.com/mjs973b/jukebox).
 - fix: reliably save the app settings to the KDE config file.
 - workaround: eliminate long startup delay caused by SystemTray class.
 
-##2015-aug-12
+##2015-08-12
 - change default LyricsWidget behavior to 'not shown'. It was annoying that
 it kept being enabled after I deleted the app config.
 - change the executable name to 'jukebox' so it can be installed at same
 time as original juk.
 
-##2015-aug-15
+##2015-08-15
 - add some package dependency info to the "Build" page on wiki.
 - create a "Developers" page on wiki, and describe the application's  class 
 structure.
 
-##2015-aug-16
+##2015-08-16
 The commands on the Juk main menus are annoyingly general. The developers
 seem to assume I'll know exactly what they do. For example, `File|Remove`
 is particularly scary, and the GUI gives no help in figuring out what will 
@@ -74,7 +74,7 @@ about disk file".
 
 This entry is about Juk source code tagged on 2015-02-21.
 
-##2015-aug-19
+##2015-08-19
 I've been looking at another data loss issue in Juk. It loses any unsaved Playlist 
 changes when the user quits the app. Juk seems to assume the user will remember to 
 click `File|Save`. Lame.
@@ -93,18 +93,18 @@ is more recent than the .m3u file timestamp.
 
 This entry is about Juk source code tagged on 2015-02-21.
 
-##2015-aug-20
+##2015-08-20
 I'm still thinking about how to handle a modified playlist when the app quits. I like
 the traditional approach of a dirty flag + dialog prompt to save. The code is pretty
 clean, and the dirty flag could even be useful later for avoiding un-necessary writes 
 to the cache files. But we still might experience data loss if the user abruptly logs 
 out.
 
-##2015-aug-21
+##2015-08-21
 Commited my biggest patch yet today. On exit, prompts user to save if a
 Playlist object has changed.
 
-##2015-aug-27
+##2015-08-27
 All Playlist objects have a readOnly() method. This is "policy" i.e. a rule for a
 particular type of playlist. The meaning of "readOnly" is not documented, but
 from the code it seems intended to mean:
@@ -121,7 +121,7 @@ code.
 
 This entry is about Juk source code tagged on 2015-02-21.
 
-##2015-aug-28
+##2015-08-28
 How should my new UI methods map to the playlist types? These are intended to be
 _policies_ for a specific class, not a current state.
 
@@ -158,6 +158,22 @@ filename.  Note that `File|Save` still has to properly handle a couple special c
 
 This entry is about Juk source code tagged on 2015-02-21.
 
+##2015-09-02
+I don't like it when a right-click Popup Menu is really long. I think that only the 
+most frequent actions belong there, and the less-frequent stuff can live in the
+application's top Menu bar. In particular, the right-click menu for the PlaylistBox (the
+panel on the left side) has too much crap in it. Remove a bunch of actions, keeping
+only the 4 most useful. I'm leaving the 5th position available for a future
+"Properties" action.
+
+##2015-09-04
+I noticed the `File|Import Playlist` dialog box (formerly `File|Open`) won't show 
+any .m3u files, and also has no "All Files (*.*)" filter. Leaving .m3u out is 
+unexpected, because the underlying PlaylistCollection::open() method looks like it 
+was written to handle .m3u playlist files just fine.
+
+This entry is about Juk source code tagged on 2015-02-21.
+
 ---
-[Home](http://github.com/mjs973b/jukebox/wiki/Home)
+[Home](https://github.com/mjs973b/jukebox/wiki/Home)
 
