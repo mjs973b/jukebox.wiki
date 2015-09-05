@@ -168,7 +168,7 @@ only the 4 most useful. I'm leaving the 5th position available for a future
 
 ##2015-09-04
 I noticed the `File|Import Playlist` dialog box (formerly `File|Open`) won't show 
-any .m3u files, and also has no "All Files (*.*)" filter. Leaving .m3u out is 
+any .m3u files, and also has no "All Files (\*.\*)" filter. Leaving .m3u out is 
 unexpected, because the underlying PlaylistCollection::open() method looks like it 
 was written to handle .m3u playlist files just fine.
 
