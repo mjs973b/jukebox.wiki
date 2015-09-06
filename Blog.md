@@ -172,6 +172,38 @@ any .m3u files, and also has no "All Files (\*.\*)" filter. Leaving .m3u out is
 unexpected, because the underlying PlaylistCollection::open() method looks like it 
 was written to handle .m3u playlist files just fine.
 
+##2015-09-06
+
+Adding *.m3u to the dialog box in MediaFiles::openDialog() was not difficult, but that
+exposed a serious bug in the code. The app would let you import an .m3u playlist this 
+way, but would then forget it existed at next application startup. Tracking down the 
+cause of that took many hours; it turns out the bug is in Cache::loadPlaylists().
+
+Here's my commit message for the fix:
+
+```
+commit 869ac4150e8327c7190af0d730d59103d22f631d
+Author: Mike Scheutzow <mjs973@gmail.com>
+Date:   Sun Sep 6 12:05:26 2015 -0400
+
+    fix: the app loses track of .m3u files external to 'managed folder' tree(s)
+    
+    In theory, the app caches the playlists that are shown in the left panel.
+    But a serious logic error in Cache::loadPlaylists() caused the cached data
+    for most playlists to be discarded.
+    
+    At app startup, checking if the playlist filename is present in the
+    PlaylistCollection hash is wrong for two reasons:
+    - the m3u fileName was just added to the hash by the operator>> immediately
+      preceding the check. So if there's a fileName, the check returns true.
+    - the folder scanner has not run yet, so the m3u filename can't possibly
+      be in the hash list for that reason.
+    
+    So what the bad code *actually* does is to discard any cached playlist
+    information that also stored an m3u filename. This is not the behavior
+    we need.
+```
+
 This entry is about Juk source code tagged on 2015-02-21.
 
 ---

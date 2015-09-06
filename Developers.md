@@ -45,5 +45,5 @@ working with all the above types of playlist. This class probably could
 have been named more clearly.
 
 ---
-[Home](Home)
+[Home](https://github.com/mjs973b/jukebox/wiki/Home)
 

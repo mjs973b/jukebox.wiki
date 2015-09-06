@@ -37,4 +37,4 @@ Quitting one then starting the other should be fine.
 Note3: tested with Suse 12.3, KDE 4.10.5
 
 ---
-[Home](Home)
+[Home](https://github.com/mjs973b/jukebox/wiki/Home)
