@@ -159,25 +159,26 @@ filename.  Note that `File|Save` still has to properly handle a couple special c
 This entry is about Juk source code tagged on 2015-02-21.
 
 ##2015-09-02
-I don't like it when a right-click Popup Menu is really long. I think that only the 
-most frequent actions belong there, and the less-frequent stuff can live in the
-application's top Menu bar. In particular, the right-click menu for the PlaylistBox (the
-panel on the left side) has too much crap in it. Remove a bunch of actions, keeping
-only the 4 most useful. I'm leaving the 5th position available for a future
-"Properties" action.
+I don't like it when a right-click Popup Menu is really long. I think that only
+the most frequent actions belong there, and the less-frequent stuff can live in
+the application's top Menu bar. In particular, the right-click menu for the
+PlaylistBox (the panel on the left side) has too much crap in it. Remove a
+bunch of actions, keeping only the 4 most useful. I'm leaving the 5th position
+available for a future "Properties" action.
 
 ##2015-09-04
-I noticed the `File|Import Playlist` dialog box (formerly `File|Open`) won't show 
-any .m3u files, and also has no "All Files (\*.\*)" filter. Leaving .m3u out is 
-unexpected, because the underlying PlaylistCollection::open() method looks like it 
-was written to handle .m3u playlist files just fine.
+I noticed the `File|Import Playlist` dialog box (formerly `File|Open`) won't
+show any .m3u files, and also has no "All Files (\*.\*)" filter. Leaving .m3u
+out is unexpected, because the underlying PlaylistCollection::open() method
+looks like it was written to handle .m3u playlist files just fine.
 
 ##2015-09-06
 
-Adding *.m3u to the dialog box in MediaFiles::openDialog() was not difficult, but that
-exposed a serious bug in the code. The app would let you import an .m3u playlist this 
-way, but would then forget it existed at next application startup. Tracking down the 
-cause of that took many hours; it turns out the bug is in Cache::loadPlaylists().
+Adding *.m3u to the dialog box in MediaFiles::openDialog() was not difficult,
+but that exposed a serious bug in the code. The app would let you import an
+.m3u playlist this way, but would then forget it existed at next application
+startup. Tracking down the cause of that took many hours; it turns out the bug
+is in Cache::loadPlaylists().
 
 Here's my commit message for the fix:
 
@@ -206,6 +207,25 @@ Date:   Sun Sep 6 12:05:26 2015 -0400
 
 This entry is about Juk source code tagged on 2015-02-21.
 
+##2015-09-07
+
+Juk is supposed to restore its previous volume level when the app starts up,
+but it has never worked for me. The in-application volume slider looks like it
+is set to the correct level, but when you actually click play it is way too
+loud. I tried changing to the Phonon vlc-backend, but that didn't fix this
+problem. 
+
+The explanation comes from [Bug 321172](https://bugs.kde.org/show_bug.cgi?id=321172),
+where it turns out that the problem is that Phonon ignores setVolume() if 
+you're not in the Play State; Juk was trying to set it "too early". I'm using 
+Phonon v4.6.2.
+
+Commited a fix today.
+```
+[master 790e853] bug fix: at app startup, volume level not set correctly
+```
+
+This entry is about Juk source code tagged on 2015-02-21.
 ---
 [Home](https://github.com/mjs973b/jukebox/wiki/Home)
 
