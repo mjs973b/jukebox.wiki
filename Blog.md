@@ -226,6 +226,16 @@ Commited a fix today.
 ```
 
 This entry is about Juk source code tagged on 2015-02-21.
+
+##2015-09-08
+The mute button at the bottom of the in-application volume control behaves 
+differently from the KMix volume control in the system tray. For the one in 
+the system tray, the knob jumps to 0 if the mute button is clicked. Modify 
+the behavior of our VolumePopupButton class to mimic this behavior.
+
+Also, refactor VolumePopupButton, VolumeAction and TrackPositionAction to 
+simplify code and add some comments.
+
 ---
 [Home](https://github.com/mjs973b/jukebox/wiki/Home)
 
