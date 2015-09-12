@@ -236,6 +236,44 @@ the behavior of our VolumePopupButton class to mimic this behavior.
 Also, refactor VolumePopupButton, VolumeAction and TrackPositionAction to 
 simplify code and add some comments.
 
+##2015-09-11
+I want to fix the track position slider. Hearing all the speaker-destroying clicks
+and pops as I drag the slider "puck" is really annoying. However, while I was
+implementing that, testing showed that something unexpected was happening with the
+periodic slider updates. 
+
+During normal playback, I was getting way more position updates than I expected
+(about 10 per second.) From reading the code, I expected one call every 800
+milliseconds. I also noticed that the puck jumped around a bit near the
+beginning of each track if cross-fade was enabled. Here's the commit message for
+my fix.
+
+```
+commit 5a6b24895e6d6e97d43e6c9335de3668c99ccd63
+Author: Mike Scheutzow <mjs973@gmail.com>
+Date:   Sat Sep 12 07:53:33 2015 -0400
+
+    playermanager: fix update of track time offset
+    
+    The PlayerManager provides a signal to periodicly inform listeners of
+    the current time offset in the playing track. However, there were
+    issues:
+    
+    - if cross-fade was enabled, PlayerManager sent conflicting time offset
+      information *while* the cross-fade was in progress. The cause was both
+      Phonon MediaObjects were invoking PlayerManager::slotTick(). This is
+      a bug.
+    
+    - issued duplicate PlayerManager::tick() calls. While not technically
+      invalid, it's inefficient and just causes unnecessary work for the
+      listeners. The underlying cause is that a single Phonon MediaObject
+      is calling tick() multiple times with an unchanged timestamp value.
+      We workaround that by not propagating the duplicates out of
+      PlayerManager.  Note: this problem was not cross-fade related.
+```
+
+This entry is about Juk source code tagged on 2015-02-21.
+
 ---
 [Home](https://github.com/mjs973b/jukebox/wiki/Home)
 

@@ -18,14 +18,15 @@ area.
 
 The row of player buttons and track progress bar just under the
 menu bar are handled by the `PlayerManager` class. The volume button on
-the right is implemented by the `VolumePopupButton `class.
+the right is implemented by the `VolumePopupButton `class. The track position
+slider is handled by the `TimeSlider` and `TrackPositionAction` classes.
 
 The tall panel on the left with one icon per playlist (in default view) is
 implemented by the `PlaylistBox` class.
 
 The table of track info in the center is implemented by the `Playlist`
 class. It has one audio file per table row. The row is implemented by
-the `PlaylistItem` class, which holds the track metadata..
+the `PlaylistItem` class, which holds the track metadata.
 
 The (sometimes not visible) panel which shows the lyrics for the current 
 track is implemented by `LyricsWidget` class.

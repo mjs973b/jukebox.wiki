@@ -1,16 +1,11 @@
-##Suse Packages you need to build jukebox
-- git
-- make
-- cmake
-- gcc-c++ (version 4.7 on my machine)
-- gettext-tools
-- intltool
-- libtag-devel
-- libtunepimp-devel
-- libqt4-devel
-- libkde4-devel
+##Suse 12.3 Packages you need to build jukebox
+```
+sudo zypper install git make cmake gcc-c++ gettext-tools intltool libtag-devel libtunepimp-devel libqt4-devel libkde4-devel
+```
 
-Note: this list may be incomplete; email me
+Note: this list may be incomplete; please email me with additions.
+
+On my machine, gcc is version 4.7.
 
 ##Download and Build jukebox on linux
 
@@ -26,15 +21,10 @@ Note: this list may be incomplete; email me
     # this command will create /usr/bin/jukebox
     sudo make install
 
-Note1: the 'make install' command must be run at least once. It copies User
+Note 1: the 'make install' command must be run at least once. It copies User
 Interface files and icons to the /usr directories where KDE4 wants them.
 
-Note2: make sure you do not run juk and jukebox at the same time.  For now, 
-there is a good chance that you'll corrupt the files in 
-$HOME/.kde4/share/apps/juk/ if both programs run simultaneously.
-Quitting one then starting the other should be fine.
-
-Note3: tested with Suse 12.3, KDE 4.10.5
+Note 2: tested with Suse 12.3, KDE 4.10.5, Phonon 4.6.2, Phonon VLC-backend 0.6.2
 
 ---
 [Home](https://github.com/mjs973b/jukebox/wiki/Home)
