@@ -274,6 +274,37 @@ Date:   Sat Sep 12 07:53:33 2015 -0400
 
 This entry is about Juk source code tagged on 2015-02-21.
 
+##2015-09-12
+So back on 6/28 when I started documenting my work on this code, I complained that:
+```
+- I don't want my audio player sending information to the internet without my
+permission. A debugger shows socket activity related to song lyrics every
+time a new song starts playing, even when the lyrics pane is not visible.
+```
+However, I'm currently unable to replicate this bug. I suspect that it is related
+to disabling the LyricsWidget mid-request. Since I now default a brand new 
+configuration to 'disabled', and never enable it, it doesn't seem to be a problem.
+
+This entry is about Juk source code tagged on 2015-02-21.
+
+##2015-09-13
+
+I want jukebox to have a new behavior for a playlist which has a Read-Only
+.m3u file: the UI should prevent any modifications to that playlist. So no
+track adds or deletes, because these kind of changes can not be saved back 
+to disk. 
+
+One way to implement this is to create a flag in the Playlist object which
+indicates if the playlist is modifiable or not. I'll call it isContentMutable().
+
+At startup, or File|Import, the playlist file is checked, and the flag set
+appropriately.  The enable/disable logic for menu items will have to check 
+this flag, as will the Drag/Drop logic.
+
+Less obviously, renames of the music files within the playlist should not be
+allowed. It also seems consistent to prevent such a Playlist from itself
+being deleted.
+
 ---
 [Home](https://github.com/mjs973b/jukebox/wiki/Home)
 
