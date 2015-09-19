@@ -42,8 +42,60 @@ app. The following classes extend `Playlist`:
 - `UpcomingPlaylist` - a temporary list assembled by the user. It's icon is Labeled "Play Queue" in the GUI.
 
 And finally, `PlaylistCollection` is a chaotic set of utility methods for 
-working with all the above types of playlist. This class probably could 
-have been named more clearly.
+working with all the above types of playlist. This class is easily confused
+with `CollectionList`; both really should have better names.
+
+##App Caches
+Juk uses two files to store playlist info between program runs. The Playlist
+Cache is named 'playlists'. The Collection List Cache is named 'cache'. These
+files are created in $HOME/.kde/share/apps/juk/. The caches serve two purposes:
+to make the app start up faster, and to store the content of a playlist that
+has no .m3u filename.
+
+###Playlists Cache
+The 'playlists' cache has one record for each playlist in the left panel, except 
+for 'Collection List' which is handled as a special case. The fields in a record 
+depend on the type of playlist:
+
+The data fields for a Normal Playlist record are:
+- playlist name
+- absolute filename (*.m3u)
+- list of abs. track file names (*.mp3, etc.)
+- sort column id
+
+The data fields for a Search Playlist record are:
+- playlist name
+- search pattern
+- sort column id
+
+The data fields for a Folder Playlist record are:
+- playlist name
+- folder path
+- sort column id
+
+The data fields for a Upcoming Playlist record are:
+- abs. track filename 
+- sort column id
+
+The data fields for a History Playlist record are:
+- abs. track filename
+- timestamp when last played
+- sort column id
+
+###Collection List Cache
+The 'cache' cache hold data from `CollectionList`, and has one record for each 
+track stored in this playlist. The fields are:
+- abs. file name (*.mp3, etc.)
+- title
+- artist
+- album
+- track num
+- year
+- comment
+- bitrate
+- track duration (formatted mm:ss)
+- track duration (as integer seconds)
+- file's last modified timestamp
 
 ---
 [Home](https://github.com/mjs973b/jukebox/wiki/Home)
