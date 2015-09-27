@@ -305,6 +305,51 @@ Less obviously, renames of the music files within the playlist should not be
 allowed. It also seems consistent to prevent such a Playlist from itself
 being deleted.
 
+##2015-09-13
+
+I've been looking at the internal Drag and Drop capability for tracks.
+
+It's really annoying that during Drag/Drop, the app selects a playlist if the
+user hovers over its icon for a few seconds. Get rid of that behavior.
+
+I also think it's real un-intuitive that user's can drop onto the background
+region of PlaylistBox. Get rid of that too.
+
+##2015-09-17
+
+Work on the top level Edit Menu, names and enable/disables. Remove "Cut" entirely.
+Change name of "Copy" to "Copy Tracks", and "Paste" to "Paste Tracks" to make
+it more apparent what they do if clicked.
+
+##2015-09-19
+
+For a while I've wanted the app to remember which playlist I had selected at 
+exit, and restore it. Done now.
+
+More fiddling with initial volume level. The selected volume just doesn't take,
+randomly. It's maddening.  [Update: latest attempt didn't work either.]
+
+Add last-modified timestamp to Playlist. We'll use it to choose between cache
+and .m3u file at app startup. Done.
+
+##2015-09-20
+
+Create a NormalPlaylist class to represent .m3u playlists. This'll let me make
+Playlist an abstract class, and move some methods higher in the hierarchy. 
+Implement a Playlist::getType() method to cheaply identify the type of playlist.
+
+##2015-09-22
+
+More work on app startup volume. [Update: latest attempt also didn't work 100%.]
+
+##2015-09-26
+
+Change Playlist class to allow duplicate tracks, except for CollectionList. Add
+better selection logic in PlaylistBox so we know which order user selected icons
+using ctrl-click. This lets us build a DynamicPlaylist in the same order as the
+user selection, which is much more natural. Remove PlaylistBox::m_doingMultiSelect
+variable and code since performance seems to be fine.
+
 ---
 [Home](https://github.com/mjs973b/jukebox/wiki/Home)
 
