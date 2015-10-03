@@ -326,8 +326,10 @@ it more apparent what they do if clicked.
 For a while I've wanted the app to remember which playlist I had selected at 
 exit, and restore it. Done now.
 
-More fiddling with initial volume level. The selected volume just doesn't take,
-randomly. It's maddening.  [Update: latest attempt didn't work either.]
+More fiddling with app initial volume level. The specified volume level just
+doesn't take, randomly. It's maddening. Try calling AudioOutput::setVolume()
+immediately AND when we enter the PlayingState. [Update: this fix didn't work
+either.]
 
 Add last-modified timestamp to Playlist. We'll use it to choose between cache
 and .m3u file at app startup. Done.
@@ -340,7 +342,9 @@ Implement a Playlist::getType() method to cheaply identify the type of playlist.
 
 ##2015-09-22
 
-More work on app startup volume. [Update: latest attempt also didn't work 100%.]
+More work on app initial volume level. Try calling AudioOutput::setVolume() when we 
+enter Phonon BufferingState AND when we enter PlayingState. [Update: this fix 
+didn't work 100%.]
 
 ##2015-09-26
 
@@ -349,6 +353,28 @@ better selection logic in PlaylistBox so we know which order user selected icons
 using ctrl-click. This lets us build a DynamicPlaylist in the same order as the
 user selection, which is much more natural. Remove PlaylistBox::m_doingMultiSelect
 variable and code since performance seems to be fine.
+
+##2015-09-27
+
+I discovered this morning that AudioOutput::setVolume() turns into a dbus
+message. Maybe the cause of this bug is a timing race further down the audio
+pipeline, so that when Phonon announces we're in PlayingState, it's not really
+true yet for the whole pipeline. I will try re-executing the setVolume() call 20
+milliseconds after Phonon claims it enters PlayingState. We do this only the
+first time. [Update: 20 wasn't enough. Bumped to 50.]
+
+##2015-09-29
+
+Been digging more into the PlayerManager class. The 2 second delay to update GUI 
+after stop is annoying me. Also, it's still emitting too many signals. What's the
+point of having both signalItemChanged() and signalPlay() issued so close together?
+Seems like we only need one of them.
+
+##2015-10-01
+
+More PlayerManager house cleaning. There's no reason to have the action enable/disable 
+logic in the class itself, nor the window-title-setting logic. The class doesn't need 
+to know about StatusLabel either, but we'll leave that for another day.
 
 ---
 [Home](https://github.com/mjs973b/jukebox/wiki/Home)
