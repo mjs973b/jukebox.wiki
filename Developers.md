@@ -72,11 +72,15 @@ should have a better name. This is a singleton class. This class implements the
 `PlaylistInterface` needed by `PlayerManager`.
 - `TrackSequenceManager` is a singleton class used to remember the currently-playing 
 song, and to choose the next song to be played. The strategy used to pick the next
-song is implemented by the DefaultSequenceIterator class.
-- `DefaultSequenceIterator` implements a specific method for choosing the next song.
+song is implemented by a class which implements the `TrackSequenceIterator` interface.
+- `DefaultSequenceIterator` implements multiple methods for choosing the next song.
 The simplest method is 'next song in same playlist'. Other methods are 'choose 
 randomly from the whole collection', or 'next song in current search list'. This 
-class implements the `TrackSequenceInterface` interface.
+class is odd, because normally those using this object-oriented pattern implement
+a single method per class, which tends to give much cleaner code.
+- `UpcomingSequenceIterator` is a different implementation of `TrackSequenceIterator`,
+used only with `UpcomingPlaylist` class. It has the additional unusual behavior of 
+auto-deleting the track from `UpcomingPlaylist` after it plays.
 
 ##Application Caches
 Juk uses two files to store playlist information between program runs. There is the
