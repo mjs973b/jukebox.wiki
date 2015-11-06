@@ -56,6 +56,8 @@ This is the default music library.
 query; it is recalculated when CollectionList changes.
 - `UpcomingPlaylist` - a temporary list assembled by the user. It's icon is Labeled 
 "Play Queue" in the GUI.
+- `TreeViewItemPlaylist` - an auto-created SearchPlaylist used to group existing tracks
+by Artist, Album and Genre. Used for the PlaylistBox Tree Mode.
 - this Jukebox fork added `NormalPlaylist` to represent an m3u playlist, and changed 
 `Playlist` into an abstract class.
 

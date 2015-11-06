@@ -376,6 +376,75 @@ More PlayerManager house cleaning. There's no reason to have the action enable/d
 logic in the class itself, nor the window-title-setting logic. The class doesn't need 
 to know about StatusLabel either, but we'll leave that for another day.
 
+##2015-10-05
+
+There's too much unnecessary method overloading going on in Playlist, PlaylistBox
+and PlaylistCollection. Fix the situation with raise(), setupPlaylist() and
+scanFolders().
+
+##2015-10-10
+
+Looking into weird behavior with StatusLabel update. Sometimes it seems to get
+'stuck', and won't show the track summary info (# of tracks, total run-time.)
+Update: apparently, some developer thought this was _desirable_ behavior after
+a track is dropped into the Playlist Queue. Stupidity. Restore the summary behavior
+when no track is actually being played.
+
+##2015-10-11
+
+Simplify the code by removing PlaylistInterface as a base class of Playlist. There's
+no good reason to do this.
+
+##2015-10-16
+
+I'm thinking user should not be permitted to modify a .m3u playlist that is read-only
+in the file system, because there's no way they can Save the changes back to disk.
+As another step towards that goal, don't allow drag/drop onto the icon of a read-only
+playlist.
+
+##2015-10-18
+
+A while back, I suppressed a dialog that popped up during 'File|Import' asking
+whether to add music tracks to the current playlist. It was annoying to be
+prompted when importing just a few songs. But it turns out, when importing a
+_large_ number of songs, it's also annoying to have the unintended thing
+happen and get all this crap put in the current playlist. My compromise: ask
+only if 5 or more music files are imported.
+
+##2015-10-21
+
+Tighten up the rules for TreeViewItemPlaylist, which implements the leaf nodes
+under CollectionList in the PlaylistBox. Make them read-only, so that the edit
+search pattern can not be modified by the user, the tracks can not be modified,
+and the node can not be deleted.
+
+##2015-10-22
+
+Fix a nasty bug, where deleting one track from CollectionList would wipe out entire
+Album entry from the CollectionList Tree Mode.
+
+##2015-10-29
+
+In manual-width mode, I think it's more intuitive that all playlists use the same
+values. Change the code to share fixed column width for all playlists.
+Update: move the vector to SharedSettings, and persist it to the app config file.
+
+##2015-10-31
+
+In the Playlist class, the concept of columnOffset() is used to create 'extra'
+track table columns, beyond the typical ones ones listed on the View|Show Columns
+menu. However, these new columns are conceptually introduced on the left side of
+the table, which (when used) causes new column numbers to be assigned to all the
+standard columns.
+
+This means there are x+offset and x-offset calculations sprinkled all over the
+code, and it's ugly as hell. To top it off, this feature is used in only one place
+in the whole app: the 'timestamp' column in HistoryPlaylist.
+
+Just stop the craziness and eliminate the whole concept by conceptually adding any
+extra columns on the right. That means columnOffset() is always 0, and can simply be
+eliminated everywhere. Make it so.
+
 ---
 [Home](https://github.com/mjs973b/jukebox/wiki/Home)
 
